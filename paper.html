@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentation Guestbook &amp; Q&amp;A — HKADH2027 Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-block">
+        <span class="brand-title">Divergent Models, Shared Entities</span>
+        <span class="brand-meta">HKADH2027 Panel · January 22, 2027 · 09:00 – 10:30</span>
+      </a>
+      <nav class="top-nav" aria-label="Guestbook navigation">
+        <a class="nav-pill" href="index.html"><span class="nav-dot nav-dot--slate"></span>Timeline</a>
+        <a class="nav-pill" href="paper.html?id=paper1"><span class="nav-dot nav-dot--coral"></span>Paper 1</a>
+        <a class="nav-pill" href="paper.html?id=paper2"><span class="nav-dot nav-dot--teal"></span>Paper 2</a>
+        <a class="nav-pill" href="paper.html?id=paper3"><span class="nav-dot nav-dot--mustard"></span>Paper 3</a>
+        <a class="nav-pill" href="paper.html?id=paper4"><span class="nav-dot nav-dot--sage"></span>Paper 4</a>
+        <a class="nav-pill" href="paper.html?id=general"><span class="nav-dot nav-dot--coral"></span>Discussion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="guestbook-container">
+    <div class="back-bar">
+      <a class="btn-outline" href="index.html">← Back to Panel Timeline</a>
+      <a id="sheet-link" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">Open Shared Google Sheet ↗</a>
+    </div>
+
+    <section id="paper-hero" class="paper-hero-card">
+      <!-- Populated by js/guestbook.js -->
+    </section>
+
+    <section class="guestbook-banner">
+      <h2>Guestbook &amp; Multilingual Q&amp;A</h2>
+      <p>
+        Leave a question, methodological reflection, or friendly note for the presenter—every kind of comment is warmly welcome!
+        You may write in <strong>English, Chinese, Korean, Japanese, or any other language</strong>. Your message is automatically
+        translated into Korean for the presenter and archived in our shared Google Sheet. When the presenter replies in Korean,
+        you can switch the response between <strong>English</strong>, <strong>Chinese</strong>, and <strong>Japanese</strong>.
+      </p>
+    </section>
+
+    <div class="status-banner" id="connection-status">
+      <span>Checking connection status...</span>
+    </div>
+
+    <section class="guestbook-form-card">
+      <h3 style="margin-bottom: 14px; font-size: 1.15rem;">Sign the Guestbook / Ask a Question</h3>
+      <form id="guestbook-form">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="author-name">Your Name</label>
+            <input class="field-input" id="author-name" type="text" placeholder="e.g., Jane Doe (or leave blank for Anonymous)" />
+          </div>
+          <div class="field-group">
+            <label for="author-affiliation">Affiliation (Optional)</label>
+            <input class="field-input" id="author-affiliation" type="text" placeholder="e.g., University / Institute" />
+          </div>
+          <div class="field-group">
+            <label for="source-lang">Message Language</label>
+            <select class="field-select" id="source-lang">
+              <option value="auto">Auto-detect (Any Language)</option>
+              <option value="en">English</option>
+              <option value="zh-CN">Chinese (中文)</option>
+              <option value="ja">Japanese (日本語)</option>
+              <option value="ko">Korean (한국어)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="message-text">Your Question, Comment, or Note</label>
+          <textarea class="field-textarea" id="message-text" required placeholder="Share a question for the presenter, a comment on the data model, or a note for the guestbook in any language..."></textarea>
+        </div>
+        <div class="form-actions">
+          <span id="form-feedback" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+          <button type="submit" class="btn-qa" id="submit-btn" style="background: var(--slate);">Post to Guestbook</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <div class="entries-header">
+        <h3 style="font-size: 1.2rem;">Guestbook Entries (<span id="entries-count">0</span>)</h3>
+        <button type="button" class="btn-outline" id="refresh-btn">Refresh</button>
+      </div>
+      <div id="entries-list" class="entries-list">
+        <div class="entry-card">Loading guestbook entries...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>HKADH2027 Panel · Divergent Models, Shared Entities · Multilingual Guestbook</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/guestbook.js"></script>
+</body>
+</html>
